@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BSFC Map Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #1a1a2e; color: #eee;
+           font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+    .container { max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    h1 { color: #00d4ff; font-size: 28px; margin-bottom: 8px; }
+    p.sub { color: #888; margin-bottom: 32px; font-size: 14px; }
+    .card { background: #16213e; border-radius: 12px;
+            padding: 32px; border: 1px solid #0f3460; }
+    label { display: block; font-size: 13px; color: #aaa;
+            margin-bottom: 6px; margin-top: 20px; }
+    input, select {
+      width: 100%; padding: 12px 14px; background: #0f3460;
+      border: 1px solid #1a4a8a; border-radius: 8px;
+      color: #fff; font-size: 14px; }
+    input:focus, select:focus {
+      outline: none; border-color: #00d4ff; }
+    .hint { font-size: 11px; color: #666; margin-top: 4px; }
+    button {
+      width: 100%; margin-top: 28px; padding: 14px;
+      background: linear-gradient(135deg, #00d4ff, #0099cc);
+      border: none; border-radius: 8px; color: #fff;
+      font-size: 16px; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    .badge { display: inline-block; background: #0f3460;
+             color: #00d4ff; font-size: 11px; padding: 3px 10px;
+             border-radius: 20px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <span class="badge">AI Engine Calibration</span>
+  <h1>BSFC Map Generator</h1>
+  <p class="sub">Enter your engine specs — AI will generate the optimal
+     fuel consumption map and recommend the sweet spot RPM range.</p>
+  <div class="card">
+    <form method="POST" action="/generate">
+      {% csrf_token %}
+      <label>Displacement (cubic inches)</label>
+      <input type="number" name="displacement" value="150" min="68" max="455">
+      <div class="hint">Range in dataset: 68 – 455 cu in</div>
+
+      <label>Horsepower (hp)</label>
+      <input type="number" name="horsepower" value="120" min="46" max="230">
+      <div class="hint">Range in dataset: 46 – 230 hp</div>
+
+      <label>Vehicle Weight (lbs)</label>
+      <input type="number" name="weight" value="2800" min="1613" max="5140">
+      <div class="hint">Range in dataset: 1613 – 5140 lbs</div>
+
+      <label>Cylinders</label>
+      <select name="cylinders">
+        <option value="3">3 cylinders</option>
+        <option value="4" selected>4 cylinders</option>
+        <option value="5">5 cylinders</option>
+        <option value="6">6 cylinders</option>
+        <option value="8">8 cylinders</option>
+      </select>
+
+      <button type="submit">Generate BSFC Map →</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
